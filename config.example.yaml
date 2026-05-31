@@ -1,0 +1,23 @@
+server:
+  host: "0.0.0.0"
+  port: 8080
+  secret: "${GITHUB_WEBHOOK_SECRET}"  # 从环境变量读取
+
+routes:
+  - name: "PR notifications"
+    github:
+      events: [pull_request]
+      branches: [main]
+      actions: [opened, closed, merged]
+    slack:
+      webhook_url: "${SLACK_WEBHOOK_URL}"
+      channel: "#pr-notifications"
+
+  - name: "CI failures"
+    github:
+      events: [workflow_run]
+      actions: [completed]
+      conclusion: [failure]
+    slack:
+      webhook_url: "${SLACK_WEBHOOK_URL}"
+      channel: "#ci-alerts"
