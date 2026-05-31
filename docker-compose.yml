@@ -1,0 +1,13 @@
+version: "3.8"
+
+services:
+  devhook:
+    build: .
+    ports:
+      - "8080:8080"
+    environment:
+      - GITHUB_WEBHOOK_SECRET=${GITHUB_WEBHOOK_SECRET}
+      - SLACK_WEBHOOK_URL=${SLACK_WEBHOOK_URL}
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+    restart: unless-stopped
